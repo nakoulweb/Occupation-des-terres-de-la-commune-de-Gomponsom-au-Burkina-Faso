@@ -21,8 +21,214 @@
         }
         </style>
         <title></title>
+
+<style>
+
+/* Organisation générale */
+html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* Panneau latéral */
+#sidebar {
+    width: 320px;
+    min-width: 320px;
+    height: 100vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: #f5f6f3;
+    color: #26352d;
+    z-index: 1000;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+}
+
+/* En-tête */
+.sidebar-header {
+    background: #173f35;
+    color: white;
+    padding: 22px 16px;
+    text-align: center;
+}
+
+.logo-igb {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    background: white;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.sidebar-header h2 {
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 12px 0 5px;
+}
+
+.sidebar-header p {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Contenu */
+.sidebar-content {
+    padding: 20px;
+}
+
+.sidebar-content h1 {
+    color: #173f35;
+    font-size: 23px;
+    margin-top: 0;
+}
+
+.sidebar-content h3 {
+    color: #173f35;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.legend-info, .sources {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.sidebar-content hr {
+    border: 0;
+    border-top: 1px solid #d5ddd7;
+    margin: 20px 0;
+}
+
+.sidebar-footer {
+    color: #68766d;
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Carte */
+#map {
+    flex: 1 1 0;
+    width: 0;
+    height: 100vh;
+    position: relative;
+}
+
+/* Affichage sur téléphone */
+@media (max-width: 700px) {
+    body {
+        flex-direction: column;
+    }
+
+    #sidebar {
+        width: 100%;
+        min-width: 0;
+        height: 40vh;
+        flex: 0 0 40vh;
+    }
+
+    #map {
+        width: 100%;
+        height: 60vh;
+        flex: 1 1 0;
+    }
+}
+
+</style>
+body {
+    display: flex;
+    flex-direction: row;
+}
     </head>
     <body>
+
+<!-- PANNEAU LATERAL IGB -->
+<aside id="sidebar">
+
+    <div class="sidebar-header">
+        <img src="images/logo-igb.png"
+             alt="Logo de l'Institut géographique du Burkina"
+             class="logo-igb">
+
+        <h2>INSTITUT GÉOGRAPHIQUE DU BURKINA</h2>
+        <p>Information géographique et cartographie</p>
+    </div>
+
+    <div class="sidebar-content">
+
+        <h1>Occupation des terres</h1>
+
+        <p class="description">
+            État de l'occupation du sol de la commune
+            de Gomponsom en 2025.
+        </p>
+
+        <hr>
+
+        <h3>Informations générales</h3>
+
+        <div class="info-item">
+            <strong>Zone d'étude :</strong>
+            <span>Commune de Gomponsom</span>
+        </div>
+
+        <div class="info-item">
+            <strong>Année :</strong>
+            <span>2025</span>
+        </div>
+
+        <div class="info-item">
+            <strong>Thématique :</strong>
+            <span>Occupation des terres</span>
+        </div>
+
+        <hr>
+
+        <h3>Légende cartographique</h3>
+
+        <p class="legend-info">
+            Consulter les couches cartographiques
+            et leur légende sur la carte.
+        </p>
+
+        <hr>
+
+        <h3>Sources des données</h3>
+
+        <p class="sources">
+            Sources : à compléter selon les données
+            satellitaires et les autres données
+            utilisées pour la cartographie.
+        </p>
+
+        <hr>
+
+        <div class="sidebar-footer">
+            <p>© Institut géographique du Burkina</p>
+            <p>Réalisation cartographique : 2025</p>
+        </div>
+
+    </div>
+</aside>
+<!-- FIN DU PANNEAU LATERAL -->
+
         <div id="map">
         </div>
         <script src="js/qgis2web_expressions.js"></script>
