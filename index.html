@@ -23,19 +23,25 @@
         <title></title>
 
 <style>
-
 /* Organisation générale */
 html, body {
-    height: 100%;
     width: 100%;
+    height: 100%;
     margin: 0;
     padding: 0;
     overflow: hidden;
     font-family: Arial, sans-serif;
 }
 
-/* Panneau latéral */
+body {
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+}
+
+/* Panneau latéral IGB */
 #sidebar {
+    flex: 0 0 320px;
     width: 320px;
     min-width: 320px;
     height: 100vh;
@@ -47,7 +53,6 @@ html, body {
     box-shadow: 2px 0 8px rgba(0,0,0,0.15);
 }
 
-/* En-tête */
 .sidebar-header {
     background: #173f35;
     color: white;
@@ -75,7 +80,6 @@ html, body {
     margin: 0;
 }
 
-/* Contenu */
 .sidebar-content {
     padding: 20px;
 }
@@ -123,12 +127,51 @@ html, body {
     line-height: 1.5;
 }
 
-/* Carte */
-#map {
-    flex: 1 1 0;
-    width: 0;
-    height: 100vh;
+/*
+   IMPORTANT :
+   QGIS2WEB déplace #map dans #mapWindow, lui-même placé dans #all.
+   Il faut dimensionner ces conteneurs, pas seulement #map.
+*/
+#all {
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 0;
+    height: 100vh !important;
+    display: flex !important;
+    flex-direction: row;
     position: relative;
+    overflow: hidden;
+    margin: 0 !important;
+}
+
+#mapWindow {
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 0;
+    height: 100% !important;
+    display: block !important;
+    overflow: hidden;
+}
+
+#map {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0;
+    position: relative;
+}
+
+/* Conserver les filtres QGIS2WEB sous forme de panneau flottant */
+#menu {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    max-width: 220px;
+    max-height: 80%;
+    overflow: auto;
+    background: rgba(255,255,255,0.95);
+    padding: 8px;
+    box-sizing: border-box;
 }
 
 /* Affichage sur téléphone */
@@ -138,48 +181,35 @@ html, body {
     }
 
     #sidebar {
+        flex: 0 0 40vh;
         width: 100%;
         min-width: 0;
         height: 40vh;
-        flex: 0 0 40vh;
+    }
+
+    #all {
+        flex: 1 1 60vh;
+        width: 100% !important;
+        height: 60vh !important;
+        min-height: 0;
+    }
+
+    #mapWindow {
+        width: 100% !important;
+        height: 100% !important;
     }
 
     #map {
-        width: 100%;
-        height: 60vh;
-        flex: 1 1 0;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    #menu {
+        max-width: 180px;
+        max-height: 65%;
     }
 }
-html, body {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    display: flex;
-    flex-direction: row;
-    overflow: hidden;
-}
-
-#sidebar {
-    flex: 0 0 320px;
-    height: 100vh;
-}
-
-#map {
-    flex: 1;
-    width: calc(100% - 320px);
-    height: 100vh;
-    min-width: 0;
-    position: relative;
-}
 </style>
-body {
-    display: flex;
-    flex-direction: row;
-}
     </head>
     <body>
 
@@ -654,6 +684,15 @@ body {
         document.getElementById("all").appendChild(col1);
         document.getElementById("all").appendChild(col2);
         col1.appendChild(mapDiv)
+        // Recalculer la taille Leaflet après le déplacement du conteneur.
+        setTimeout(function () {
+            map.invalidateSize(true);
+            map.fitBounds([[12.95432096928524,-2.2817968600742247],[13.119699162326006,-1.994766209095176]]);
+        }, 300);
+
+        window.addEventListener('resize', function () {
+            map.invalidateSize(true);
+        });
         var Filters = {"Nom": "str","Unité": "str"};
         function filterFunc() {
           map.eachLayer(function(lyr){
